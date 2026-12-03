@@ -1,4 +1,4 @@
 ---
 network_host_overlay:
   primary_dhcp:
-    mac: CHANGE_ME_WEB01_DHCP_MAC
+    mac: 02:a4:1a:5c:cc:10

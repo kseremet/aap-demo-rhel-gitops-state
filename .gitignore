@@ -9,3 +9,6 @@ __pycache__/
 context/_build/
 context/files/
 context/context/
+
+# Non-secret local network identity exports still belong outside shared Git.
+*.private.json

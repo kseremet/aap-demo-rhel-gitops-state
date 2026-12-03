@@ -1,59 +1,36 @@
-# Description: Restore demo-modifiable files to their skeleton state.
-# Run after a demo to reset the repository for the next session.
-# Safe to commit the result for a clean starting point, or use git reset instead.
 ---
-- name: Reset RHEL GitOps state to skeleton baseline
+# Restore reviewed Git declarations in a clean presenter clone. This does not
+# reset hosts or shrink storage. Review the resulting diff before any push.
+- name: Restore the prepared demo baseline # noqa: fqcn[keyword] - explicit collections policy
   hosts: localhost
   connection: local
   gather_facts: false
-  collections:
-    - ansible.builtin
-
+  collections: [ansible.builtin]
   vars:
-    skeleton_map:
-      - src: ../templates/host_vars/web-01/network.yml
-        dest: ../host_vars/web-01/network.yml
-      - src: ../templates/host_vars/web-01/storage.yml
-        dest: ../host_vars/web-01/storage.yml
-      - src: ../templates/host_vars/web-02/network.yml
-        dest: ../host_vars/web-02/network.yml
-      - src: ../templates/host_vars/web-02/storage.yml
-        dest: ../host_vars/web-02/storage.yml
-      - src: ../templates/host_vars/db-01/network.yml
-        dest: ../host_vars/db-01/network.yml
-      - src: ../templates/host_vars/db-01/storage.yml
-        dest: ../host_vars/db-01/storage.yml
-      - src: ../templates/host_vars/app-01/network.yml
-        dest: ../host_vars/app-01/network.yml
-      - src: ../templates/host_vars/app-01/storage.yml
-        dest: ../host_vars/app-01/storage.yml
-      - src: ../templates/group_vars/web_servers/firewall.yml
-        dest: ../group_vars/web_servers/firewall.yml
-      - src: ../templates/group_vars/web_servers/kernel_settings.yml
-        dest: ../group_vars/web_servers/kernel_settings.yml
-      - src: ../templates/group_vars/web_servers/storage.yml
-        dest: ../group_vars/web_servers/storage.yml
-      - src: ../templates/group_vars/database_servers/firewall.yml
-        dest: ../group_vars/database_servers/firewall.yml
-      - src: ../templates/group_vars/database_servers/kernel_settings.yml
-        dest: ../group_vars/database_servers/kernel_settings.yml
-      - src: ../templates/group_vars/database_servers/storage.yml
-        dest: ../group_vars/database_servers/storage.yml
-      - src: ../templates/group_vars/app_servers/firewall.yml
-        dest: ../group_vars/app_servers/firewall.yml
-      - src: ../templates/group_vars/app_servers/kernel_settings.yml
-        dest: ../group_vars/app_servers/kernel_settings.yml
-      - src: ../templates/group_vars/app_servers/storage.yml
-        dest: ../group_vars/app_servers/storage.yml
-
+    demo_reset_confirm: false
+    demo_reset_ref: ""
   tasks:
-    - name: Restore skeleton files
-      ansible.builtin.copy:
-        src: "{{ item.src }}"
-        dest: "{{ item.dest }}"
-        mode: "0644"
-      loop: "{{ skeleton_map }}"
+    - name: Require an explicit reviewed baseline and reset confirmation
+      ansible.builtin.assert:
+        that:
+          - demo_reset_confirm | bool
+          - demo_reset_ref | length > 0
+        fail_msg: Supply demo_reset_ref and demo_reset_confirm=true in a clean dedicated presenter clone.
+      tags: [reset]
 
-    - name: Report reset status
+    - name: Restore variable files without changing the Git checkout or index
+      ansible.builtin.command:
+        argv:
+          - "{{ ansible_playbook_python }}"
+          - "{{ playbook_dir }}/../tools/reset_state.py"
+          - --ref
+          - "{{ demo_reset_ref }}"
+          - --apply
+      register: _reset_result
+      changed_when: true
+      tags: [reset]
+
+    - name: Report the repository-only reset and remaining review
       ansible.builtin.debug:
-        msg: "{{ skeleton_map | length }} demo-modifiable files restored to skeleton baseline."
+        msg: "{{ _reset_result.stdout_lines }}"
+      tags: [reset]

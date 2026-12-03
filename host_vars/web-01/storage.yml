@@ -6,3 +6,6 @@ storage_host_pools:
   web_content_pool:
     disks:
     - /dev/disk/by-id/virtio-web-disk01
+    volumes:
+      web_content_vol:
+        size: 6g

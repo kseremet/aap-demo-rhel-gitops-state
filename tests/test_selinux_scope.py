@@ -56,16 +56,25 @@ def test_selinux_merge_and_role_are_selected_by_selinux_tag():
     selinux_role = [task for task in site["tasks"] if task.get("name") == "Enforce SELinux policy and file contexts"]
     assert len(selinux_merge) == len(selinux_role) == 1
     assert "selinux" in selinux_merge[0]["tags"]
+    assert selinux_merge[0]["ansible.builtin.set_fact"] == {
+        "selinux_fcontexts": "{{ _fcontexts.values() | list }}",
+        "selinux_restore_dirs": "{{ _restore_dirs.values() | list }}",
+    }
+    merge_vars = selinux_merge[0]["vars"]
+    assert "selinux_fcontexts_baseline" in merge_vars["_fcontexts"]
+    assert "selinux_fcontexts_group" in merge_vars["_fcontexts"]
+    assert "selinux_fcontexts_host" in merge_vars["_fcontexts"]
+    assert merge_vars["_fcontexts"].index("combine(selinux_fcontexts_group") < merge_vars["_fcontexts"].index("combine(selinux_fcontexts_host")
+    assert "selinux_restore_dirs_baseline" in merge_vars["_restore_dirs"]
+    assert "selinux_restore_dirs_group" in merge_vars["_restore_dirs"]
+    assert "selinux_restore_dirs_host" in merge_vars["_restore_dirs"]
+    assert merge_vars["_restore_dirs"].index("combine(selinux_restore_dirs_group") < merge_vars["_restore_dirs"].index("combine(selinux_restore_dirs_host")
     assert "selinux" in selinux_role[0]["tags"]
     assert selinux_role[0]["when"] == (
-        "selinux_fcontexts_merged | length > 0 or selinux_restore_dirs_merged | length > 0"
+        "selinux_fcontexts | length > 0 or selinux_restore_dirs | length > 0"
     )
-    role_task = selinux_role[0]
-    assert role_task["vars"] == {
-        "selinux_fcontexts": "{{ selinux_fcontexts_merged }}",
-        "selinux_restore_dirs": "{{ selinux_restore_dirs_merged }}",
-    }
-    include_role = role_task["ansible.builtin.include_role"]
+    assert "vars" not in selinux_role[0]
+    include_role = selinux_role[0]["ansible.builtin.include_role"]
     assert include_role["name"] == "redhat.rhel_system_roles.selinux"
     assert include_role["apply"] == {"tags": ["selinux"]}
     assert "vars" not in include_role

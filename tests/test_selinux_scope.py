@@ -60,10 +60,15 @@ def test_selinux_merge_and_role_are_selected_by_selinux_tag():
     assert selinux_role[0]["when"] == (
         "selinux_fcontexts_merged | length > 0 or selinux_restore_dirs_merged | length > 0"
     )
-    assert selinux_role[0]["ansible.builtin.include_role"]["vars"] == {
+    role_task = selinux_role[0]
+    assert role_task["vars"] == {
         "selinux_fcontexts": "{{ selinux_fcontexts_merged }}",
         "selinux_restore_dirs": "{{ selinux_restore_dirs_merged }}",
     }
+    include_role = role_task["ansible.builtin.include_role"]
+    assert include_role["name"] == "redhat.rhel_system_roles.selinux"
+    assert include_role["apply"] == {"tags": ["selinux"]}
+    assert "vars" not in include_role
 
 
 if __name__ == "__main__":

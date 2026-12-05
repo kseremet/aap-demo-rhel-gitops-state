@@ -72,6 +72,10 @@
         name: redhat.rhel_system_roles.selinux
         apply:
           tags: [selinux]
+        vars:
+          selinux_fcontexts: "{{ selinux_fcontexts_merged }}"
+          selinux_restore_dirs: "{{ selinux_restore_dirs_merged }}"
+      when: selinux_fcontexts_merged | length > 0 or selinux_restore_dirs_merged | length > 0
       tags: [selinux]
 
     - name: Enforce kernel tuning

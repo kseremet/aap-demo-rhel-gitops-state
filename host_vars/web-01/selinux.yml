@@ -1,0 +1,11 @@
+---
+# Give NGINX read access to the demo content through standard SELinux
+# file-context policy, then restore the declared context on the content tree.
+selinux_fcontexts_host:
+  demo_content:
+    target: '/srv/rhel-gitops-selinux-demo(/.*)?'
+    setype: httpd_sys_content_t
+    state: present
+
+selinux_restore_dirs_host:
+  demo_content: /srv/rhel-gitops-selinux-demo

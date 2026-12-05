@@ -10,6 +10,33 @@ validation. Partial does not establish live fleet or webhook readiness.
 | Human GitOps HTML deck | Partial | 2026-11-28 | All 24 scenes reviewed in a browser. Full-file copying from the highlighted view preserves management identity and storage bindings. Notes, YAML library, keyboard navigation, profile persistence, conflicting-drift rejection and copy locking checked. Synthetic browser profile was cleared. |
 | Human GitOps live sequence | Not tested | — | Networking, group/host storage, idempotency and drift must be rehearsed on the actual fleet. |
 | Main-only webhook reconciliation | Not tested | — | Supplied by platform configuration; verify authenticated main-only delivery and source revision before the event. |
+| SELinux scope/tag wiring | Offline test added; not run in this environment | — | `python3 tests/test_selinux_scope.py` checks baseline → web-group → host merge inputs, confirms web-01 receives the mapping/restore path and web-02 has empty inputs, and checks both tasks have the `selinux` tag plus role skip conditions. The test is offline and does not apply state to hosts. |
+
+## SELinux PR validation procedure
+
+Use the project Ansible/AAP execution environment and a valid inventory. The
+`prepare_vars.yml` SELinux-specific task is tagged `selinux`, independently of
+the other preparation tasks. To confirm selection without applying changes:
+
+```bash
+ansible-playbook -i /absolute/path/to/managed-inventory.yml site.yml \
+  --tags selinux --list-tasks
+python3 tests/test_selinux_scope.py
+```
+
+The task listing should include **Prepare SELinux role inputs** and **Enforce
+SELinux policy and file contexts**. Since the role is dynamically included,
+`--list-tasks` may list the include task without enumerating the role's internal
+tasks. The offline test checks declared input scope and tag/condition wiring;
+it does not assert live web-02 state. No unmerged branch was applied to hosts.
+
+Role inputs match the installed SELinux role README on `web-01` (RHEL 9.9;
+`redhat.rhel_system_roles` is in `collections/requirements.yml`):
+`selinux_fcontexts` is a list of dictionaries and `selinux_restore_dirs` a list
+of filesystem trees. Versioned reference: SELinux role README v1.120.5, sections
+`selinux_fcontexts` and `selinux_restore_dirs`,
+[reference URL](http://rhel-gitops-wiki.koray.svc.cluster.local:8080/roles/redhat.rhel_system_roles/1.120.5/selinux),
+snapshot `03c5f60b56936646188f`.
 
 ## Validation notes
 

@@ -75,8 +75,8 @@
 - name: Prepare SELinux role inputs
   tags: [selinux]
   ansible.builtin.set_fact:
-    selinux_fcontexts_merged: "{{ _fcontexts.values() | list }}"
-    selinux_restore_dirs_merged: "{{ _restore_dirs.values() | list }}"
+    selinux_fcontexts: "{{ _fcontexts.values() | list }}"
+    selinux_restore_dirs: "{{ _restore_dirs.values() | list }}"
   vars:
     _fcontexts: >-
       {{ (selinux_fcontexts_baseline | default({}))

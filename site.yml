@@ -67,6 +67,13 @@
           tags: [firewall, fw]
       tags: [firewall, fw]
 
+    - name: Enforce SELinux policy and file contexts
+      ansible.builtin.include_role:
+        name: redhat.rhel_system_roles.selinux
+        apply:
+          tags: [selinux]
+      tags: [selinux]
+
     - name: Enforce kernel tuning
       ansible.builtin.include_role:
         name: redhat.rhel_system_roles.kernel_settings

@@ -1,4 +1,0 @@
----
-# Web-server SELinux overlay; host-specific policy is declared separately.
-selinux_fcontexts_group: {}
-selinux_restore_dirs_group: {}

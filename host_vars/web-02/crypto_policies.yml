@@ -2,4 +2,5 @@
 # Enable the installed RHEL PQ subpolicy for the web-02 canary.
 # DEFAULT retains the existing base policy; PQ adds the module's available
 # algorithm additions. The crypto_policies role is configured not to reboot.
-crypto_policies_policy: "DEFAULT:PQ"
+crypto_policies_host:
+  policy: "DEFAULT:PQ"

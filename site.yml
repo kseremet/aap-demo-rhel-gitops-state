@@ -81,6 +81,29 @@
           tags: [kernel, kernel_settings, sysctl]
       tags: [kernel, kernel_settings, sysctl]
 
+    - name: Enforce declared system-wide crypto policy
+      ansible.builtin.include_role:
+        name: redhat.rhel_system_roles.crypto_policies
+        apply:
+          tags: [crypto_policies, crypto]
+      vars:
+        crypto_policies_reboot_ok: false
+        crypto_policies_transactional_update_reboot_ok: false
+      when: crypto_policies_policy is defined
+      tags: [crypto_policies, crypto]
+
+    - name: Verify the declared system-wide crypto policy is active
+      ansible.builtin.assert:
+        that:
+          - crypto_policies_active == crypto_policies_policy
+        fail_msg: >-
+          The active crypto policy reported by the crypto_policies role does not
+          match the policy declared for this host.
+        success_msg: >-
+          The active crypto policy matches the policy declared for this host.
+      when: crypto_policies_policy is defined
+      tags: [crypto_policies, crypto]
+
     - name: Wait for connection to settle after network changes
       ansible.builtin.wait_for_connection:
         delay: 5

@@ -1,3 +1,3 @@
 ---
-# No fleet-wide crypto policy is approved; host and group overlays may declare one.
+# No fleet-wide crypto policy is approved; group and host overlays may declare one.
 crypto_policies_baseline: {}

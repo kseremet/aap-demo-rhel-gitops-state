@@ -62,6 +62,27 @@
     _host: "{{ firewall_host_dict | default({}) }}"
     _merged: "{{ _base | combine(_group, recursive=True) | combine(_host, recursive=True) }}"
 
+- name: Prepare SELinux file-context declarations
+  tags: [selinux]
+  ansible.builtin.set_fact:
+    selinux_fcontexts: "{{ _merged_fcontexts.values() | list }}"
+    selinux_restore_dirs: "{{ _merged_restore_dirs.values() | list }}"
+  vars:
+    _base_fcontexts: "{{ selinux_baseline_fcontexts | default({}) }}"
+    _group_fcontexts: "{{ selinux_group_fcontexts | default({}) }}"
+    _host_fcontexts: "{{ selinux_host_fcontexts | default({}) }}"
+    _merged_fcontexts: >-
+      {{ _base_fcontexts
+         | combine(_group_fcontexts, recursive=True)
+         | combine(_host_fcontexts, recursive=True) }}
+    _base_restore_dirs: "{{ selinux_baseline_restore_dirs | default({}) }}"
+    _group_restore_dirs: "{{ selinux_group_restore_dirs | default({}) }}"
+    _host_restore_dirs: "{{ selinux_host_restore_dirs | default({}) }}"
+    _merged_restore_dirs: >-
+      {{ _base_restore_dirs
+         | combine(_group_restore_dirs, recursive=True)
+         | combine(_host_restore_dirs, recursive=True) }}
+
 - name: Prepare kernel settings
   tags: [kernel, kernel_settings, sysctl]
   ansible.builtin.set_fact:

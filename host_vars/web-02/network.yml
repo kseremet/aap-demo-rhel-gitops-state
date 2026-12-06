@@ -1,4 +1,4 @@
 ---
 network_host_overlay:
   primary_dhcp:
-    mac: 02:a4:1a:5c:cc:1a
+    mac: 02:a4:1a:5c:cc:22

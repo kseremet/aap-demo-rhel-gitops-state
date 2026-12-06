@@ -1,3 +1,0 @@
----
-# No web-group crypto policy is approved; keep the PQ policy host-scoped.
-crypto_policies_group: {}

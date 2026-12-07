@@ -46,6 +46,15 @@
           tags: [storage, disk]
       tags: [storage, disk]
 
+    - name: Enforce SELinux file-context policy
+      ansible.builtin.include_role:
+        name: redhat.rhel_system_roles.selinux
+        apply:
+          tags: [selinux]
+      when:
+        - selinux_fcontexts is defined or selinux_restore_dirs is defined
+      tags: [selinux]
+
     - name: Enforce SSH hardening
       ansible.builtin.include_role:
         name: redhat.rhel_system_roles.sshd

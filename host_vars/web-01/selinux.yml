@@ -1,0 +1,13 @@
+---
+# Permit the nginx httpd_t domain to read only the dedicated SELinux demo tree.
+# Evidence: nginx received an AVC denying read on index.txt under this path;
+# the file was observed with the generic var_t context.
+selinux_fcontexts:
+  - target: '/srv/rhel-gitops-selinux-demo(/.*)?'
+    setype: httpd_sys_content_t
+    ftype: a
+    state: present
+
+# Apply the declared persistent mapping to the existing demo tree.
+selinux_restore_dirs:
+  - /srv/rhel-gitops-selinux-demo

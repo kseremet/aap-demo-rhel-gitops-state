@@ -1,0 +1,7 @@
+---
+# web-02-only PQ TLS canary. Keep the DEFAULT base policy and add the
+# host-provided PQ subpolicy; do not change the crypto-policy baseline fleet-wide.
+crypto_policies_policy: "DEFAULT:PQ"
+crypto_policies_reload: true
+crypto_policies_reboot_ok: false
+crypto_policies_transactional_update_reboot_ok: false

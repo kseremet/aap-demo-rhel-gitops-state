@@ -32,6 +32,14 @@
           tags: [timesync, ntp]
       tags: [timesync, ntp]
 
+    - name: Enforce crypto policy where explicitly declared
+      ansible.builtin.include_role:
+        name: redhat.rhel_system_roles.crypto_policies
+        apply:
+          tags: [crypto_policies]
+      when: crypto_policies_policy is defined
+      tags: [crypto_policies]
+
     - name: Enforce network interface configuration
       ansible.builtin.include_role:
         name: redhat.rhel_system_roles.network

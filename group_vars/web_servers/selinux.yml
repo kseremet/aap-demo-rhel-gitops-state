@@ -1,4 +1,0 @@
----
-# Web-group SELinux file-context policy overlay; no shared policy currently.
-selinux_fcontexts_group: {}
-selinux_restore_dirs_group: {}

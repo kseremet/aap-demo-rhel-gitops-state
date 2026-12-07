@@ -1,5 +1,0 @@
----
-# Fleet-wide SELinux file-context policy baseline.
-# Dict format — merged with group and host overlays in prepare_vars.yml.
-selinux_fcontexts_baseline: {}
-selinux_restore_dirs_baseline: {}

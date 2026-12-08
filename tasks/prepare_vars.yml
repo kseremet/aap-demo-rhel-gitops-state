@@ -1,4 +1,3 @@
----
 # This file transforms GitOps-declared dict structures into the list format
 # expected by RHEL System Roles. The merge hierarchy is:
 #   baseline (group_vars/all) -> group overlay (group_vars/<group>) -> host overlay (host_vars/<host>)

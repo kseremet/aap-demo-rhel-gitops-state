@@ -1,5 +1,2 @@
 ---
-kernel_settings_group:
-  net_core_somaxconn:
-    name: net.core.somaxconn
-    value: '65535'
+kernel_settings_group: {}

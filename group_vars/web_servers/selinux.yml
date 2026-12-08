@@ -1,0 +1,4 @@
+---
+# No web-group-wide SELinux policy; the incident remediation is host-specific.
+selinux_group_fcontexts: {}
+selinux_group_restore_dirs: {}

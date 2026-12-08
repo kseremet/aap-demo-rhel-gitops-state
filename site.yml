@@ -67,6 +67,14 @@
           tags: [firewall, fw]
       tags: [firewall, fw]
 
+    - name: Enforce SELinux labels for web content
+      ansible.builtin.include_role:
+        name: redhat.rhel_system_roles.selinux
+        apply:
+          tags: [selinux]
+      when: "'web_servers' in group_names"
+      tags: [selinux]
+
     - name: Enforce kernel tuning
       ansible.builtin.include_role:
         name: redhat.rhel_system_roles.kernel_settings

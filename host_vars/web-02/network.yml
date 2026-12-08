@@ -1,4 +1,9 @@
 ---
 network_host_overlay:
   primary_dhcp:
-    mac: 02:a4:1a:5c:cc:32
+    mac: "02:a4:1a:5c:cc:32"
+  static_internal:
+    mac: "02:a4:1a:5c:cc:33"
+    ip:
+      address:
+      - "192.168.152.11/24"

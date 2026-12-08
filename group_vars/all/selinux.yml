@@ -1,4 +1,0 @@
----
-# Fleet-wide SELinux policy baseline; currently no fleet-wide customizations.
-selinux_baseline_fcontexts: {}
-selinux_baseline_restore_dirs: {}

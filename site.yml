@@ -67,28 +67,12 @@
           tags: [firewall, fw]
       tags: [firewall, fw]
 
-    - name: Enforce SELinux labels on web-01
-      ansible.builtin.include_role:
-        name: redhat.rhel_system_roles.selinux
-        apply:
-          tags: [selinux]
-      when: inventory_hostname == 'web-01'
-      tags: [selinux]
-
     - name: Enforce kernel tuning
       ansible.builtin.include_role:
         name: redhat.rhel_system_roles.kernel_settings
         apply:
           tags: [kernel, kernel_settings, sysctl]
       tags: [kernel, kernel_settings, sysctl]
-
-    - name: Enforce configured system-wide crypto policy
-      ansible.builtin.include_role:
-        name: redhat.rhel_system_roles.crypto_policies
-        apply:
-          tags: [crypto_policies, crypto]
-      when: crypto_policies_policy is not none
-      tags: [crypto_policies, crypto]
 
     - name: Wait for connection to settle after network changes
       ansible.builtin.wait_for_connection:

@@ -1,3 +1,0 @@
----
-# No host-specific override; crypto policy is set at web_servers group scope.
-crypto_policies_host_config: {}

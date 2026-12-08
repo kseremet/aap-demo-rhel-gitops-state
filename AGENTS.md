@@ -33,8 +33,15 @@ and the relevant variable files before proposing changes.
 - Give each layer an empty default when there is no setting at that scope.
   This preserves the behavior of hosts outside the requested change without
   needing placeholder files.
-- Have `site.yml` consume the merged values. For optional configuration, gate
-  the role on the merged policy being present. Keep host names out of role
+- Produce the final role inputs in `tasks/prepare_vars.yml` under the exact
+  variable names expected by the role. Keep merging, key mapping, default
+  selection, and type conversion there. For example, prepare
+  `crypto_policies_policy` and `crypto_policies_reboot_ok` there from the merged
+  crypto policy configuration.
+- Keep `site.yml` focused on invoking roles with the prepared inputs, any
+  applicability guard, and tags. Keep role-input processing and assignment
+  out of the invocation's `vars:` block. For optional configuration, gate the
+  role on a prepared policy value being present. Keep host names out of role
   conditions. A canary's values belong in `host_vars/<canary>/`.
 - Include the scoped declarations, merge logic, and role wiring together
   when introducing a new role. Explain the effective values for the target

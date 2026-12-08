@@ -1,0 +1,9 @@
+---
+# Canary: retain DEFAULT and add the installed PQ subpolicy.
+# PQ adds hybrid key-exchange groups and post-quantum signature algorithms;
+# review backend and application compatibility before expanding the scope.
+crypto_policies_host:
+  policy: "DEFAULT:PQ"
+  reload: true
+  reboot_ok: false
+  transactional_update_reboot_ok: false

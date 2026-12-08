@@ -82,6 +82,19 @@
           tags: [kernel, kernel_settings, sysctl]
       tags: [kernel, kernel_settings, sysctl]
 
+    - name: Enforce system-wide crypto policy when declared
+      ansible.builtin.include_role:
+        name: redhat.rhel_system_roles.crypto_policies
+        apply:
+          tags: [crypto, crypto_policies]
+      vars:
+        crypto_policies_policy: "{{ crypto_policies_config.policy }}"
+        crypto_policies_reload: "{{ crypto_policies_config.reload | default(true) }}"
+        crypto_policies_reboot_ok: "{{ crypto_policies_config.reboot_ok | default(false) }}"
+        crypto_policies_transactional_update_reboot_ok: "{{ crypto_policies_config.transactional_update_reboot_ok | default(false) }}"
+      when: crypto_policies_config.policy is defined
+      tags: [crypto, crypto_policies]
+
     - name: Wait for connection to settle after network changes
       ansible.builtin.wait_for_connection:
         delay: 5

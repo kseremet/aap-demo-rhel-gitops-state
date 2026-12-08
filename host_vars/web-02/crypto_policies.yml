@@ -1,6 +1,3 @@
 ---
-# Canary only: retain the DEFAULT base policy and enable the installed PQ
-# subpolicy. The role must report any reboot requirement without rebooting.
-crypto_policies_host_config:
-  policy: "DEFAULT:PQ"
-  reboot_ok: false
+# Crypto policy is declared for the web_servers group in
+# group_vars/web_servers/crypto_policies.yml; no host-specific override.

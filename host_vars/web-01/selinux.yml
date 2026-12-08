@@ -1,0 +1,10 @@
+---
+# Limit the content label remediation to the affected web-01 host.
+selinux_host_fcontexts:
+  web_content:
+    target: '/srv/rhel-gitops-selinux-demo(/.*)?'
+    setype: httpd_sys_content_t
+    state: present
+
+selinux_host_restore_dirs:
+  web_content: /srv/rhel-gitops-selinux-demo

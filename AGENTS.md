@@ -5,9 +5,9 @@ demo **From Admin to Maintainer: Agentic Ops and GitOps for RHEL**.
 
 ## Purpose
 
-Demonstrate a purely human GitOps workflow. An administrator changes declared
-RHEL state in Git, commits and pushes it, and AAP reconciles the fleet with RHEL
-System Roles.
+RHEL desired state is reviewed in Git and applied by AAP using RHEL System
+Roles. Maintainers can make changes directly or review a CrewAI proposal.
+Every change should leave a clear diff and verification steps.
 
 ## Ownership rules
 
@@ -19,6 +19,33 @@ System Roles.
   platform-owned AAP inventory.
 - Do not add KubeVirt provisioning, VM deletion, SSH key generation, OpenShift
   tokens, or generated discovery output here.
+
+## Required variable layering
+
+The merge order is fleet baseline, then group overlay, then host overlay.
+The most specific layer wins. Inspect `tasks/prepare_vars.yml`, `site.yml`,
+and the relevant variable files before proposing changes.
+
+- Use the existing baseline, group, and host variable names for an existing
+  subsystem. For a new configurable role, define separate layer dictionaries
+  following the existing naming pattern. Add the recursive merge and any
+  required type conversion to `tasks/prepare_vars.yml`.
+- Give each layer an empty default when there is no setting at that scope.
+  This preserves the behavior of hosts outside the requested change without
+  needing placeholder files.
+- Have `site.yml` consume the merged values. For optional configuration, gate
+  the role on the merged policy being present. Keep host names out of role
+  conditions. A canary's values belong in `host_vars/<canary>/`.
+- Include the scoped declarations, merge logic, and role wiring together
+  when introducing a new role. Explain the effective values for the target
+  and at least one host outside scope.
+- Use the official RHEL System Role and its versioned documentation when a
+  supported role meets the requirement. For a system-wide crypto-policy
+  canary, verify the current policy and the installed subpolicy, honor any
+  reboot constraint, and use the existing local TLS probe where available.
+- Use read-only evidence. For observed drift from an existing declaration,
+  identify the declared value and propose reconciliation when that is enough.
+  When proposing a new state, include syntax, scope, and host verification.
 
 ## Demonstration narrative
 
@@ -34,8 +61,3 @@ System Roles.
 The platform/bootstrap repository is `aap-demo-rhel-gitops-platform`. It creates
 the VMs, discovers their visible management IPs, creates the AAP credentials and
 inventory, and configures the AAP project that points to this repository.
-
-## Current status
-
-This is a new scaffold. The existing `../aap-demo-rhel-gitops` demo is preserved
-as-is and is not modified by this repository.

@@ -67,12 +67,12 @@
           tags: [firewall, fw]
       tags: [firewall, fw]
 
-    - name: Enforce SELinux labels for web content
+    - name: Enforce SELinux labels on web-01
       ansible.builtin.include_role:
         name: redhat.rhel_system_roles.selinux
         apply:
           tags: [selinux]
-      when: "'web_servers' in group_names"
+      when: inventory_hostname == 'web-01'
       tags: [selinux]
 
     - name: Enforce kernel tuning

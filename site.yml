@@ -60,6 +60,14 @@
           tags: [sudo]
       tags: [sudo]
 
+    - name: Enforce web-02 post-quantum crypto-policy canary
+      ansible.builtin.include_role:
+        name: redhat.rhel_system_roles.crypto_policies
+        apply:
+          tags: [crypto, crypto_policies]
+      when: inventory_hostname == 'web-02'
+      tags: [crypto, crypto_policies]
+
     - name: Enforce firewall rules
       ansible.builtin.include_role:
         name: redhat.rhel_system_roles.firewall

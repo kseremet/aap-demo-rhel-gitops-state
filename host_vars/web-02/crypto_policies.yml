@@ -1,0 +1,6 @@
+---
+# Host-only canary: retain DEFAULT and add the installed PQ subpolicy.
+crypto_policies_policy: "DEFAULT:PQ"
+crypto_policies_reload: true
+crypto_policies_reboot_ok: false
+crypto_policies_transactional_update_reboot_ok: false

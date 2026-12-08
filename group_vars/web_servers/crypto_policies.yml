@@ -1,7 +1,5 @@
 ---
-# Apply the post-quantum subpolicy to the web-server group while retaining
-# the DEFAULT base policy. The role must report reboot requirements without
-# rebooting hosts automatically.
+# Apply the post-quantum subpolicy to the web-server group while retaining the DEFAULT base policy.
 crypto_policies_group_config:
   policy: "DEFAULT:PQ"
   reboot_ok: false

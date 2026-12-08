@@ -1,4 +1,3 @@
----
 # This file transforms GitOps-declared dict structures into the list format
 # expected by RHEL System Roles. The merge hierarchy is:
 #   baseline (group_vars/all) -> group overlay (group_vars/<group>) -> host overlay (host_vars/<host>)
@@ -90,4 +89,15 @@
     _base: "{{ selinux_baseline_restore_dirs | default({}) }}"
     _group: "{{ selinux_group_restore_dirs | default({}) }}"
     _host: "{{ selinux_host_restore_dirs | default({}) }}"
+    _merged: "{{ _base | combine(_group, recursive=True) | combine(_host, recursive=True) }}"
+
+- name: Prepare system-wide crypto policy
+  tags: [crypto_policies, crypto]
+  ansible.builtin.set_fact:
+    crypto_policies_policy: "{{ _merged.policy | default(none) }}"
+    crypto_policies_reboot_ok: "{{ _merged.reboot_ok | default(false) | bool }}"
+  vars:
+    _base: "{{ crypto_policies_baseline_config | default({}) }}"
+    _group: "{{ crypto_policies_group_config | default({}) }}"
+    _host: "{{ crypto_policies_host_config | default({}) }}"
     _merged: "{{ _base | combine(_group, recursive=True) | combine(_host, recursive=True) }}"

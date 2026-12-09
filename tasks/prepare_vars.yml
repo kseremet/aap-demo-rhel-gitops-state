@@ -82,3 +82,14 @@
     _group: "{{ selinux_group_config | default({}) }}"
     _host: "{{ selinux_host_config | default({}) }}"
     _merged: "{{ _base | combine(_group, recursive=True) | combine(_host, recursive=True) }}"
+
+- name: Prepare crypto policy role inputs
+  tags: [crypto_policies, crypto]
+  ansible.builtin.set_fact:
+    crypto_policies_policy: "{{ _merged.get('policy') }}"
+    crypto_policies_reboot_ok: "{{ _merged.get('reboot_ok', false) | bool }}"
+  vars:
+    _base: "{{ crypto_policies_baseline | default({}) }}"
+    _group: "{{ crypto_policies_group_config | default({}) }}"
+    _host: "{{ crypto_policies_host_config | default({}) }}"
+    _merged: "{{ _base | combine(_group, recursive=True) | combine(_host, recursive=True) }}"

@@ -1,5 +1,9 @@
 ---
 storage_group_pools:
+  data_pool:
+    volumes:
+      data_vol:
+        size: 4g
   web_content_pool:
     name: vg_web
     type: lvm

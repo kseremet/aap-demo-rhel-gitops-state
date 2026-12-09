@@ -4,5 +4,9 @@ selinux_group_config:
     - target: '/var/www(/.*)?'
       setype: httpd_sys_content_t
       state: present
+    - target: '/srv/rhel-gitops-selinux-demo(/.*)?'
+      setype: httpd_sys_content_t
+      state: present
   selinux_restore_dirs:
     - /var/www
+    - /srv/rhel-gitops-selinux-demo

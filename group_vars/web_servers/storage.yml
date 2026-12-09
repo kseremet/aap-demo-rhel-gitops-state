@@ -1,17 +1,2 @@
 ---
-storage_group_pools:
-  data_pool:
-    volumes:
-      data_vol:
-        size: 4g
-  web_content_pool:
-    name: vg_web
-    type: lvm
-    state: present
-    volumes:
-      web_content_vol:
-        name: lv_www
-        size: 5g
-        mount_point: /var/www
-        fs_type: xfs
-        state: present
+storage_group_pools: {}

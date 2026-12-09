@@ -1,0 +1,6 @@
+---
+# Canary only: retain DEFAULT and add the RHEL-provided hybrid PQ module.
+# Keep role-managed reboot disabled; handle any reboot separately after review.
+crypto_policies_host_config:
+  policy: DEFAULT:PQ
+  reboot_ok: false

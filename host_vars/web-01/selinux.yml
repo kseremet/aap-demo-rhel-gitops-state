@@ -1,0 +1,8 @@
+---
+selinux_host_config:
+  fcontexts:
+    - target: '/srv/rhel-gitops-selinux-demo(/.*)?'
+      setype: httpd_sys_content_t
+      state: present
+  restore_dirs:
+    - /srv/rhel-gitops-selinux-demo

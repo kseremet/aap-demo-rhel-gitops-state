@@ -46,6 +46,15 @@
           tags: [storage, disk]
       tags: [storage, disk]
 
+    - name: Enforce SELinux customizations
+      ansible.builtin.include_role:
+        name: redhat.rhel_system_roles.selinux
+        apply:
+          tags: [selinux]
+      when:
+        - selinux_fcontexts | length > 0 or selinux_restore_dirs | length > 0
+      tags: [selinux]
+
     - name: Enforce SSH hardening
       ansible.builtin.include_role:
         name: redhat.rhel_system_roles.sshd

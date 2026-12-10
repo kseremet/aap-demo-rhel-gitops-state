@@ -71,3 +71,14 @@
     _group: "{{ kernel_settings_group | default({}) }}"
     _host: "{{ kernel_settings_host | default({}) }}"
     _merged: "{{ _base | combine(_group, recursive=True) | combine(_host, recursive=True) }}"
+
+- name: Prepare SELinux role inputs
+  tags: [selinux]
+  ansible.builtin.set_fact:
+    selinux_fcontexts: "{{ _merged.get('fcontexts', []) }}"
+    selinux_restore_dirs: "{{ _merged.get('restore_dirs', []) }}"
+  vars:
+    _base: "{{ selinux_baseline_config | default({}) }}"
+    _group: "{{ selinux_group_config | default({}) }}"
+    _host: "{{ selinux_host_config | default({}) }}"
+    _merged: "{{ _base | combine(_group, recursive=True) | combine(_host, recursive=True) }}"

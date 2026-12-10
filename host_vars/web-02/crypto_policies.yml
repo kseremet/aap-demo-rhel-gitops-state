@@ -1,0 +1,6 @@
+---
+# Canary only: retain the DEFAULT base policy and enable the installed PQ
+# subpolicy on web-02. The role must not reboot the host automatically.
+crypto_policies_host_config:
+  policy: "DEFAULT:PQ"
+  reboot_ok: false

@@ -18,6 +18,32 @@
     - name: Transform GitOps dict variables into role-compatible lists
       ansible.builtin.import_tasks: tasks/prepare_vars.yml
 
+    - name: Enforce crypto policies
+      ansible.builtin.include_role:
+        name: redhat.rhel_system_roles.crypto_policies
+        apply:
+          tags: [crypto_policies]
+      when:
+        - crypto_policies_policy is defined
+        - crypto_policies_policy is not none
+      tags: [crypto_policies]
+
+    - name: Verify crypto policy canary
+      ansible.builtin.assert:
+        that:
+          - crypto_policies_active == crypto_policies_policy
+          - "'PQ' in crypto_policies_available_subpolicies"
+        fail_msg: >-
+          The requested crypto policy is not active or the PQ subpolicy is not
+          reported as available.
+        success_msg: >-
+          The requested crypto policy is active and the PQ subpolicy is
+          reported as available.
+      when:
+        - crypto_policies_policy is defined
+        - crypto_policies_policy is not none
+      tags: [crypto_policies]
+
     - name: Enforce Subscriptions and Insights
       ansible.builtin.include_role:
         name: redhat.rhel_system_roles.rhc
